@@ -1,0 +1,21 @@
+<CodeBlock language="gitignore" editable>
+# Maven build files
+target/
+
+IDE files
+.idea/
+.vscode/
+*.iml
+Environment variables and secrets
+.env
+.env.*
+Operating system files
+.DS_Store
+Thumbs.db
+Logs
+*.log
+</CodeBlock>
+
+This prevents unnecessary build files and environment secrets from being uploaded.
+
+Important: Don't commit real database passwords, API keys, or other credentials. Check your configuration files before pushing.
