@@ -21,6 +21,7 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    // SIGN UP
     public UserResponse registerUser(UserRequest request) {
 
         if (userRepository.existsByUsername(request.getUsername())) {
@@ -30,10 +31,7 @@ public class UserService {
         User user = new User();
 
         user.setUsername(request.getUsername());
-
-        user.setPassword(
-                passwordEncoder.encode(request.getPassword())
-        );
+        user.setPassword(passwordEncoder.encode(request.getPassword()));
 
         User savedUser = userRepository.save(user);
 
@@ -41,6 +39,27 @@ public class UserService {
                 savedUser.getId(),
                 savedUser.getUsername(),
                 "User registered successfully"
+        );
+    }
+
+    // SIGN IN
+    public UserResponse loginUser(UserRequest request) {
+
+        User user = userRepository.findByUsername(request.getUsername())
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Invalid username or password"));
+
+        if (!passwordEncoder.matches(
+                request.getPassword(),
+                user.getPassword())) {
+
+            throw new IllegalArgumentException("Invalid username or password");
+        }
+
+        return new UserResponse(
+                user.getId(),
+                user.getUsername(),
+                "Login successful"
         );
     }
 }

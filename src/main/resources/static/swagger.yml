@@ -1,0 +1,144 @@
+
+openapi: 3.0.3
+
+info:
+  title: Vara User Authentication API
+  description: API documentation for user registration and login.
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8081
+    description: Local Docker development server
+
+tags:
+  - name: Authentication
+    description: User registration and login operations
+
+paths:
+
+  /signup:
+    post:
+      tags:
+        - Authentication
+      summary: Register a new user
+      description: Creates a new user account with an encrypted password.
+      operationId: signupUser
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+            example:
+              username: vara123
+              password: vara12345
+
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                id: 2
+                username: vara123
+                message: User registered successfully
+
+        '400':
+          description: Validation error
+
+        '409':
+          description: Username already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Username already exists
+
+  /signin:
+    post:
+      tags:
+        - Authentication
+      summary: Login an existing user
+      description: Authenticates a user using username and password.
+      operationId: signinUser
+
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRequest'
+            example:
+              username: vara123
+              password: vara12345
+
+      responses:
+        '200':
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+              example:
+                id: 2
+                username: vara123
+                message: Login successful
+
+        '400':
+          description: Validation error
+
+        '409':
+          description: Invalid username or password
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error: Invalid username or password
+
+components:
+
+  schemas:
+
+    UserRequest:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 50
+          example: vara123
+        password:
+          type: string
+          format: password
+          minLength: 8
+          maxLength: 72
+          example: vara12345
+
+    UserResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 2
+        username:
+          type: string
+          example: vara123
+        message:
+          type: string
+          example: Login successful
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+          example: Invalid username or password

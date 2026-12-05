@@ -20,6 +20,7 @@ public class UserController {
         this.userService = userService;
     }
 
+    // SIGN UP
     @PostMapping("/signup")
     public ResponseEntity<UserResponse> signup(
             @Valid @RequestBody UserRequest request) {
@@ -29,5 +30,15 @@ public class UserController {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    // SIGN IN
+    @PostMapping("/signin")
+    public ResponseEntity<UserResponse> signin(
+            @Valid @RequestBody UserRequest request) {
+
+        UserResponse response = userService.loginUser(request);
+
+        return ResponseEntity.ok(response);
     }
 }
